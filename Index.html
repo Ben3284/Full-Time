@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FULL TIME | Daily Football Quiz</title>
+<style>
+:root {
+  --bg:#10151d;
+  --panel:#1b2532;
+  --orange:#ff6b25;
+  --white:#f5f7fa;
+  --muted:#9ba8b8;
+  --green:#42c982;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header {
+  padding:25px 18px 20px;
+  text-align:center;
+  border-bottom:1px solid #293443;
+}
+.logo {
+  font-size:39px;
+  font-weight:900;
+  letter-spacing:4px;
+}
+.logo span {color:var(--orange)}
+.tagline {
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:2px;
+  margin-top:7px;
+}
+main {
+  width:min(100% - 30px,560px);
+  margin:25px auto 50px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid #2a3747;
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:17px;
+}
+.eyebrow {
+  color:var(--orange);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+h1 {font-size:27px;margin:10px 0}
+p {line-height:1.55}
+.muted {color:var(--muted)}
+.stats {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  text-align:center;
+}
+.stat {flex:1}
+.stat strong {
+  display:block;
+  font-size:25px;
+  color:var(--orange);
+}
+.stat small {color:var(--muted)}
+.progress {
+  height:7px;
+  background:#354252;
+  border-radius:10px;
+  overflow:hidden;
+  margin:17px 0;
+}
+#bar {
+  height:100%;
+  width:0%;
+  background:var(--orange);
+  transition:width .3s;
+}
+.question {
+  font-size:21px;
+  font-weight:bold;
+  line-height:1.4;
+  margin:17px 0;
+}
+.answers {
+  display:grid;
+  gap:10px;
+}
+.answer {
+  width:100%;
+  padding:15px;
+  text-align:left;
+  border:1px solid #435165;
+  border-radius:10px;
+  background:#222f3e;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+.answer:disabled {cursor:default;opacity:1}
+.answer.correct {
+  border-color:var(--green);
+  background:#174b38;
+}
+.answer.wrong {
+  border-color:#ed6565;
+  background:#542c35;
+}
+#feedback {
+  line-height:1.5;
+  margin-top:16px;
+}
+button.primary {
+  background:var(--orange);
+  color:#111;
+  font-weight:bold;
+  border:0;
+  border-radius:10px;
+  padding:15px 20px;
+  font-size:15px;
+  width:100%;
+  cursor:pointer;
+  margin-top:15px;
+}
+.hidden {display:none}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:10px 20px 35px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FULL<span>TIME</span></div>
+  <div class="tagline">FIVE QUESTIONS. EVERY DAY.</div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="eyebrow">THE DAILY CHALLENGE</div>
+    <h1>Are you FULL TIME?</h1>
+    <p class="muted">Five football questions. One chance to prove yourself. How much do you really know?</p>
+    <div class="stats">
+      <div class="stat"><strong id="score">0/5</strong><small>Today's score</small></div>
+      <div class="stat"><strong id="streak">0</strong><small>Day streak</small></div>
+      <div class="stat"><strong id="played">0/5</strong><small>Questions played</small></div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="questionArea">
+      <div class="eyebrow" id="number">QUESTION 1 OF 5</div>
+      <div class="question" id="question"></div>
+      <div class="answers" id="answers"></div>
+      <div id="feedback"></div>
+      <button class="primary hidden" id="next">NEXT QUESTION</button>
+    </div>
+    <div id="finished" class="hidden">
+      <h1 id="resultTitle">FULL TIME!</h1>
+      <p id="resultText"></p>
+      <button class="primary" id="share">SHARE YOUR SCORE</button>
+    </div>
+  </section>
+  <section class="card">
+    <div class="eyebrow">THE RULES</div>
+    <p class="muted">Five questions. One daily challenge. Everyone gets the same questions each day. Come back tomorrow for a fresh test.</p>
+  </section>
+</main>
+
+<footer>FULL TIME © 2026 · An independent football quiz</footer>
+
+<script>
+const bank = [
+{q:"Which club has won the most English top-flight league titles?",a:["Liverpool","Manchester United","Arsenal","Everton"],c:1,e:"Manchester United have won 20 English top-flight league titles."},
+{q:"Which country won the 2022 FIFA World Cup?",a:["France","Brazil","Argentina","Germany"],c:2,e:"Argentina defeated France in the final to win the 2022 World Cup."},
+{q:"What is the maximum number of players a team can have on the pitch at one time?",a:["10","11","12","13"],c:1,e:"A team normally plays with 11 players, including its goalkeeper."},
+{q:"Which club plays its home matches at Anfield?",a:["Everton","Liverpool","Manchester City","Newcastle United"],c:1,e:"Anfield has been Liverpool's home ground since 1892."},
+{q:"Who won the 2018 FIFA World Cup?",a:["Croatia","Germany","France","Spain"],c:2,e:"France beat Croatia in the 2018 World Cup final."},
+{q:"Which player is nicknamed CR7?",a:["Lionel Messi","Cristiano Ronaldo","Kylian Mbappé","Neymar"],c:1,e:"CR7 combines Cristiano Ronaldo's initials and famous shirt number."},
+{q:"How long is a standard football match, excluding added time?",a:["80 minutes","90 minutes","100 minutes","120 minutes"],c:1,e:"A standard match consists of two 45-minute halves."},
+{q:"Which English club is nicknamed The Gunners?",a:["Chelsea","Arsenal","Tottenham","West Ham"],c:1,e:"Arsenal are known as The Gunners."},
+{q:"Which country has won the most men's FIFA World Cups?",a:["Germany","Italy","Argentina","Brazil"],c:3,e:"Brazil have won the men's World Cup five times."},
+{q:"What colour card means a player is sent off?",a:["Yellow","Blue","Red","Green"],c:2,e:"A red card means the player is dismissed."},
+{q:"Which club did Sir Alex Ferguson manage for most of his managerial career?",a:["Aberdeen","Manchester United","Chelsea","Rangers"],c:1,e:"Ferguson managed Manchester United from 1986 to 2013."},
+{q:"Which country hosted the 2010 FIFA World Cup?",a:["Brazil","Germany","South Africa","Japan"],c:2,e:"South Africa became the first African country to host the men's World Cup."},
+{q:"Which position traditionally wears the number 1 shirt?",a:["Striker","Goalkeeper","Centre-back","Winger"],c:1,e:"The number 1 shirt is traditionally associated with the goalkeeper."},
+{q:"Which club is known as The Old Lady?",a:["AC Milan","Juventus","Inter Milan","Roma"],c:1,e:"Juventus are commonly nicknamed La Vecchia Signora."},
+{q:"Who scored the famous 'Hand of God' goal?",a:["Pelé","Diego Maradona","Zinedine Zidane","Ronaldo Nazário"],c:1,e:"Maradona scored the famous goal against England in 1986."},
+{q:"How many points is a win worth in a standard league?",a:["1","2","3","4"],c:2,e:"A league win is worth three points."},
+{q:"Which nation won Euro 2024?",a:["England","France","Spain","Germany"],c:2,e:"Spain defeated England in the final to win Euro 2024."},
+{q:"Which club plays at the Santiago Bernabéu?",a:["Barcelona","Real Madrid","Atlético Madrid","Sevilla"],c:1,e:"The Santiago Bernabéu is Real Madrid's home stadium."},
+{q:"What is the name of the trophy awarded to the FA Cup winners?",a:["The Premier League Trophy","The FA Cup","The League Cup","The Community Shield"],c:1,e:"The FA Cup is one of English football's oldest major competitions."},
+{q:"Which player is famous for the 'Panenka' penalty technique?",a:["Antonín Panenka","Johan Cruyff","Franz Beckenbauer","George Best"],c:0,e:"Antonín Panenka famously chipped his penalty in the Euro 1976 final."},
+{q:"Which country won Euro 2020, played in 2021?",a:["England","Italy","Portugal","Denmark"],c:1,e:"Italy defeated England on penalties in the final."},
+{q:"Which club is nicknamed The Magpies?",a:["Newcastle United","Leeds United","Fulham","Crystal Palace"],c:0,e:"Newcastle United are known as The Magpies."},
+{q:"How many players from one team are needed to continue a match under the Laws of the Game?",a:["5","6","7","8"],c:2,e:"A match cannot continue if a team has fewer than seven players."},
+{q:"Which country did Pelé represent?",a:["Argentina","Brazil","Uruguay","Portugal"],c:1,e:"Pelé represented Brazil and won three men's World Cups."},
+{q:"Which English club plays at Old Trafford?",a:["Manchester City","Manchester United","Liverpool","Aston Villa"],c:1,e:"Old Trafford has been Manchester United's home since 1910."},
+{q:"What is awarded when a defender commits a direct-free-kick offence inside their own penalty area?",a:["Corner","Throw-in","Penalty kick","Goal kick"],c:2,e:"A penalty kick is awarded for a direct-free-kick offence inside the penalty area."},
+{q:"Which nation won the first men's FIFA World Cup in 1930?",a:["Brazil","Italy","Uruguay","Argentina"],c:2,e:"Uruguay hosted and won the inaugural tournament."},
+{q:"Which club is associated with the nickname The Blues and Stamford Bridge?",a:["Chelsea","Everton","Manchester City","Leicester City"],c:0,e:"Chelsea play their home matches at Stamford Bridge."},
+{q:"What is the minimum number of officials normally required to referee a professional match on the field?",a:["One","Two","Three","Four"],c:0,e:"The referee is the central match official; assistant referees and other officials support them."},
+{q:"Which nation did Zinedine Zidane represent internationally?",a:["Italy","France","Spain","Algeria"],c:1,e:"Zidane represented France and won the 1998 World Cup."},
+{q:"Which competition is contested by the winners of the Champions League and Europa League?",a:["UEFA Super Cup","FA Community Shield","Club World Cup","Intercontinental Cup"],c:0,e:"The UEFA Super Cup traditionally brings together the two UEFA club competition winners."},
+{q:"Which club is nicknamed The Toffees?",a:["Everton","Liverpool","Burnley","Wolves"],c:0,e:"Everton are known as The Toffees."},
+{q:"What is the term for three goals scored by one player in a match?",a:["Brace","Hat-trick","Treble","Triple"],c:1,e:"Three goals by one player in a match is a hat-trick."},
+{q:"Which country won the 1998 men's FIFA World Cup?",a:["Brazil","France","Italy","Netherlands"],c:1,e:"France won their first men's World Cup on home soil in 1998."},
+{q:"Which player is known as The Egyptian King?",a:["Sadio Mané","Mohamed Salah","Riyad Mahrez","Didier Drogba"],c:1,e:"Mohamed Salah is widely known as The Egyptian King."},
+{q:"How far is the penalty spot from the goal line?",a:["10 yards","11 yards","12 yards","15 yards"],c:1,e:"The penalty mark is 11 metres (12 yards) from the goal line."},
+{q:"Which club won the first Premier League season in 1992–93?",a:["Blackburn Rovers","Arsenal","Manchester United","Aston Villa"],c:2,e:"Manchester United won the inaugural Premier League season."},
+{q:"Which country is home to the football club Ajax?",a:["Belgium","Netherlands","Germany","Denmark"],c:1,e:"Ajax are based in Amsterdam in the Netherlands."}
+];
+
+const today = new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
+const seed = today.split("-").join("");
+let random = Number(seed);
+function rand(){random=(random*9301+49297)%233280;return random/233280;}
+const pool=[...bank];
+const daily=[];
+while(daily.length<5 && pool.length){
+  daily.push(pool.splice(Math.floor(rand()*pool.length),1)[0]);
+}
+
+let current=0,score=0,answered=false;
+let saved={};
+try {saved=JSON.parse(localStorage.getItem("fulltime")||"{}");} catch(e){}
+const previous=saved.date===today?saved:{score:0,played:0,answers:[]};
+
+function updateStats(){
+ document.getElementById("score").textContent=score+"/5";
+ document.getElementById("played").textContent=current+"/5";
+ document.getElementById("streak").textContent=saved.streak||0;
+ document.getElementById("bar").style.width=(current/5*100)+"%";
+}
+
+function showQuestion(){
+ if(current>=5){finish();return;}
+ answered=false;
+ const q=daily[current];
+ document.getElementById("number").textContent="QUESTION "+(current+1)+" OF 5";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").classList.add("hidden");
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ q.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="answer";
+  button.textContent=String.fromCharCode(65+index)+". "+answer;
+  button.onclick=()=>choose(index,button);
+  area.appendChild(button);
+ });
+ updateStats();
+}
+
+function choose(index){
+ if(answered)return;
+ answered=true;
+ const q=daily[current];
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(i===q.c)button.classList.add("correct");
+  else if(i===index)button.classList.add("wrong");
+ });
+ const right=index===q.c;
+ if(right)score++;
+ document.getElementById("feedback").textContent=(right?"✓ CORRECT! ":"✗ NOT QUITE. ")+q.e;
+ current++;
+ document.getElementById("played").textContent=current+"/5";
+ document.getElementById("score").textContent=score+"/5";
+ document.getElementById("bar").style.width=(current/5*100)+"%";
+ document.getElementById("next").classList.remove("hidden");
+}
+document.getElementById("next").onclick=showQuestion;
+
+function finish(){
+ document.getElementById("questionArea").classList.add("hidden");
+ document.getElementById("finished").classList.remove("hidden");
+ document.getElementById("resultTitle").textContent=score===5?"PERFECT FIVE!":score>=3?"FULL TIME!":"BACK TO TRAINING!";
+ document.getElementById("resultText").textContent="You scored "+score+" out of 5 today. Come back tomorrow for another challenge.";
+ const yesterday=new Date(Date.now()-86400000).toLocaleDateString("en-CA",{timeZone:"Europe/London"});
+ const streak=(saved.date===yesterday?(saved.streak||0)+1:saved.date===today?(saved.streak||0):1);
+ saved={date:today,score,streak};
+ localStorage.setItem("fulltime",JSON.stringify(saved));
+ updateStats();
+}
+document.getElementById("share").onclick=()=>{
+ const message="FULL TIME ⚽\nToday's score: "+score+"/5\nCan you beat me?\nFive questions. Every day.";
+ if(navigator.share)navigator.share({text:message});
+ else if(navigator.clipboard)navigator.clipboard.writeText(message).then(()=>alert("Result copied!"));
+ else alert(message);
+};
+if(previous.played===5){
+ current=5;
+ score=previous.score;
+ finish();
+}else{
+ showQuestion();
+}
+</script>
+</body>
+</html>

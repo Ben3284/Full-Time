@@ -192,11 +192,10 @@ const today = new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
 const seed = today.split("-").join("");
 let random = Number(seed);
 function rand(){random=(random*9301+49297)%233280;return random/233280;}
-const pool=[...bank];
-const daily=[];
-while(daily.length<5 && pool.length){
-  daily.push(pool.splice(Math.floor(rand()*pool.length),1)[0]);
-}
+const daily = [1,2,3,4,5].map(level => {
+  const matching = bank.filter(q => q.difficulty === level);
+  return matching[Math.floor(rand() * matching.length)];
+});
 
 let current=0,score=0,answered=false;
 let saved={};

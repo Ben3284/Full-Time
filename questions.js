@@ -118,12 +118,12 @@ const QUESTIONS = [
 },
 {
   id: 14,
-  category: "Football History",
+  category: "European Football",
   difficulty: 5,
-  question: "Which player scored the winning goal in the 1966 European Cup final?",
-  answers: ["Eusébio", "Ferenc Puskás", "Bobby Charlton", "José Augusto"],
-  correct: 0,
-  explanation: "Eusébio scored Benfica's winner against Real Madrid."
+  question: "Who scored Real Madrid's winning goal in the 1966 European Cup final?",
+  answers: ["Amancio", "Ferenc Puskás", "Fernando Serena", "Francisco Gento"],
+  correct: 2,
+  explanation: "Fernando Serena scored Real Madrid's second goal in their 2-1 victory over Partizan."
 },
 {
   id: 15,

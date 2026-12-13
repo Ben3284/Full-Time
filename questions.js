@@ -43,7 +43,7 @@ const QUESTIONS = [
     answers: ["Lionel Messi", "Cristiano Ronaldo", "Neymar", "Kylian Mbappe"],
     correct: 1,
     explanation: "CR7 combines Cristiano Ronaldo's initials and shirt number."
-  }
+  },
   {
   id: 6,
   category: "Premier League",
